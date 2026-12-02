@@ -1,0 +1,553 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <meta name="theme-color" content="#040b16" />
+  <title>Support Center — Khelo Game BD</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:ital,wght@0,500;0,600;0,700;0,800;1,900&display=swap" rel="stylesheet" />
+  <style>
+    html, body {
+      margin: 0;
+      padding: 0;
+      width: 100%;
+      min-height: 100%;
+      background: #040b16;
+      overflow-x: hidden;
+    }
+
+    .sc-fullscreen-overlay,
+    .sc-fullscreen-overlay * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+      font-family: 'Plus Jakarta Sans', sans-serif;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    /* ১০০% ফুল ডিসপ্লে কন্টেইনার + স্মুথ স্ক্রল */
+    .sc-fullscreen-overlay {
+      position: relative;
+      width: 100%;
+      min-height: 100vh;
+      min-height: 100dvh;
+      background: radial-gradient(circle at 50% 0%, #102b4f 0%, #071426 55%, #040b16 100%);
+      overflow-y: auto;
+      overflow-x: hidden;
+      -webkit-overflow-scrolling: touch;
+      padding: 36px 24px 55px 24px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      color: #ffffff;
+    }
+
+    /* ব্যাকগ্রাউন্ড অ্যাম্বিয়েন্ট লাইটিং গ্লো */
+    .sc-fullscreen-overlay::before {
+      content: '';
+      position: fixed;
+      top: -110px;
+      left: 50%;
+      transform: translateX(-50%);
+      width: 360px;
+      height: 360px;
+      background: radial-gradient(circle, rgba(56, 189, 248, 0.26) 0%, rgba(14, 165, 233, 0) 70%);
+      pointer-events: none;
+      animation: pulseGlow 5s infinite alternate ease-in-out;
+    }
+
+    /* দুই পাশে জায়গা রেখে মাঝামাঝি কন্টেইনার */
+    .sc-container {
+      width: 100%;
+      max-width: 385px;
+      margin: auto;
+      z-index: 2;
+      animation: fadeInUp 0.7s ease-out;
+    }
+
+    /* KHELO GAME BD কাস্টম গ্লোয়িং লোগো */
+    .sc-logo-wrap {
+      display: flex;
+      justify-content: center;
+      margin-bottom: 16px;
+    }
+
+    .sc-logo-box {
+      position: relative;
+      width: 125px;
+      height: 88px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      animation: logoFloat 3.5s ease-in-out infinite;
+    }
+
+    .sc-shield-svg {
+      position: absolute;
+      width: 88px;
+      height: 88px;
+      filter: drop-shadow(0 0 14px rgba(59, 130, 246, 0.65));
+    }
+
+    .sc-logo-text {
+      position: relative;
+      z-index: 2;
+      text-align: center;
+      transform: rotate(-7deg);
+      line-height: 0.95;
+    }
+
+    .sc-logo-top {
+      font-size: 18.5px;
+      font-weight: 900;
+      font-style: italic;
+      color: #ffffff;
+      letter-spacing: 0.4px;
+      text-shadow: 0 3px 0 #091326, 0 0 12px rgba(255, 255, 255, 0.4);
+    }
+
+    .sc-logo-slash {
+      height: 3px;
+      width: 106%;
+      margin: 2px auto;
+      background: linear-gradient(90deg, #22c55e, #4ade80, #22c55e);
+      border-radius: 4px;
+      box-shadow: 0 0 10px #22c55e;
+    }
+
+    .sc-logo-bottom {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 3px;
+      font-size: 16.5px;
+      font-weight: 900;
+      font-style: italic;
+      color: #ffffff;
+      text-shadow: 0 3px 0 #091326, 0 0 12px rgba(56, 189, 248, 0.5);
+    }
+
+    .sc-pad-icon {
+      width: 16px;
+      height: 16px;
+      fill: #ffffff;
+      filter: drop-shadow(0 2px 3px rgba(0, 0, 0, 0.6));
+    }
+
+    /* উপরের ব্যাজ */
+    .sc-badge-wrap {
+      text-align: center;
+      margin-bottom: 16px;
+    }
+
+    .sc-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      background: rgba(15, 35, 62, 0.85);
+      border: 1px solid rgba(56, 189, 248, 0.35);
+      padding: 6.5px 15px;
+      border-radius: 50px;
+      font-size: 11px;
+      font-weight: 700;
+      letter-spacing: 1.4px;
+      color: #cbd5e1;
+      box-shadow: 0 0 20px rgba(56, 189, 248, 0.18);
+      backdrop-filter: blur(8px);
+    }
+
+    .sc-dot {
+      width: 7.5px;
+      height: 7.5px;
+      background-color: #22c55e;
+      border-radius: 50%;
+      box-shadow: 0 0 10px #22c55e, 0 0 18px #22c55e;
+      animation: dotBlink 1.8s infinite ease-in-out;
+    }
+
+    /* হেডার টাইটেল */
+    .sc-header {
+      text-align: center;
+      margin-bottom: 26px;
+    }
+
+    .sc-header h1 {
+      font-size: 30px;
+      font-weight: 800;
+      line-height: 1.2;
+      margin-bottom: 10px;
+      letter-spacing: -0.5px;
+      color: #ffffff;
+      text-shadow: 0 4px 20px rgba(0, 0, 0, 0.45);
+    }
+
+    .sc-header h1 span {
+      background: linear-gradient(90deg, #38bdf8, #818cf8, #38bdf8);
+      background-size: 200% auto;
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      animation: textShimmer 4s linear infinite;
+    }
+
+    .sc-header p {
+      font-size: 14px;
+      color: #94a3b8;
+      line-height: 1.55;
+      max-width: 310px;
+      margin: 0 auto;
+    }
+
+    /* সাপোর্ট কার্ড বক্স */
+    .sc-card {
+      background: rgba(14, 30, 54, 0.72);
+      border: 1px solid rgba(56, 189, 248, 0.16);
+      border-radius: 20px;
+      padding: 18px 16px;
+      margin-bottom: 18px;
+      backdrop-filter: blur(12px);
+      box-shadow: 0 16px 36px rgba(0, 0, 0, 0.4), inset 0 1px 0 rgba(255, 255, 255, 0.12), 0 0 22px rgba(56, 189, 248, 0.08);
+      transition: border-color 0.3s ease, box-shadow 0.3s ease;
+    }
+
+    .sc-card:hover {
+      border-color: rgba(56, 189, 248, 0.38);
+      box-shadow: 0 18px 40px rgba(0, 0, 0, 0.45), 0 0 25px rgba(56, 189, 248, 0.15);
+    }
+
+    .sc-card-head {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      margin-bottom: 16px;
+    }
+
+    .sc-sparkle-box {
+      width: 40px;
+      height: 40px;
+      border-radius: 12px;
+      background: rgba(30, 58, 95, 0.8);
+      border: 1px solid rgba(148, 163, 184, 0.25);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      box-shadow: 0 0 15px rgba(56, 189, 248, 0.2);
+      flex-shrink: 0;
+    }
+
+    .sc-sparkle-box svg {
+      width: 18px;
+      height: 18px;
+      fill: #e2e8f0;
+      filter: drop-shadow(0 0 6px rgba(255, 255, 255, 0.65));
+      animation: starPulse 3s infinite ease-in-out;
+    }
+
+    .sc-card-info h2 {
+      font-size: 16px;
+      font-weight: 700;
+      color: #f8fafc;
+      margin-bottom: 2px;
+    }
+
+    .sc-card-info span {
+      font-size: 12px;
+      color: #94a3b8;
+      display: block;
+    }
+
+    /* টেলিগ্রাম গ্লোয়িং বাটন (কমপ্যাক্ট ও প্রফেশনাল) */
+    .sc-btn-list {
+      display: flex;
+      flex-direction: column;
+      gap: 11px;
+    }
+
+    .sc-tg-btn {
+      position: relative;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      text-decoration: none;
+      background: linear-gradient(135deg, #2ca5e0 0%, #167db3 50%, #0f6292 100%);
+      padding: 11px 15px;
+      border-radius: 14px;
+      color: #ffffff;
+      font-weight: 700;
+      font-size: 14.5px;
+      border-top: 1px solid rgba(255, 255, 255, 0.4);
+      border-bottom: 3px solid #09456b;
+      box-shadow: 0 7px 18px rgba(22, 125, 179, 0.36), 0 0 15px rgba(44, 165, 224, 0.22);
+      overflow: hidden;
+      transition: all 0.25s cubic-bezier(0.25, 0.8, 0.25, 1);
+    }
+
+    /* বাটনের ভেতর দিয়ে লাইটিং শাইন অ্যানিমেশন */
+    .sc-tg-btn::before {
+      content: '';
+      position: absolute;
+      top: 0;
+      left: -100%;
+      width: 60%;
+      height: 100%;
+      background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.4), transparent);
+      transform: skewX(-25deg);
+      animation: btnShine 3.6s infinite ease-in-out;
+    }
+
+    .sc-tg-btn:hover {
+      transform: translateY(-2px);
+      background: linear-gradient(135deg, #38b6f5 0%, #1b8cc7 50%, #1271a8 100%);
+      box-shadow: 0 11px 24px rgba(44, 165, 224, 0.55), 0 0 22px rgba(56, 189, 248, 0.48);
+    }
+
+    .sc-tg-btn:active {
+      transform: translateY(2px);
+      border-bottom-width: 1px;
+    }
+
+    .sc-btn-left {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      z-index: 1;
+    }
+
+    .sc-tg-icon-box {
+      width: 34px;
+      height: 34px;
+      border-radius: 10px;
+      background: rgba(255, 255, 255, 0.16);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      backdrop-filter: blur(4px);
+      flex-shrink: 0;
+    }
+
+    .sc-tg-circle {
+      width: 22px;
+      height: 22px;
+      background: #ffffff;
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      box-shadow: 0 2px 8px rgba(0, 0, 0, 0.2);
+    }
+
+    .sc-tg-circle svg {
+      width: 13px;
+      height: 13px;
+      fill: #1b8cc7;
+      margin-right: 1px;
+    }
+
+    .sc-arrow {
+      font-size: 19px;
+      font-weight: 700;
+      color: rgba(255, 255, 255, 0.92);
+      z-index: 1;
+      transition: transform 0.25s ease;
+    }
+
+    .sc-tg-btn:hover .sc-arrow {
+      transform: translateX(4px);
+    }
+
+    /* ফুটার */
+    .sc-footer {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      margin-top: 22px;
+      padding-bottom: 12px;
+      font-size: 12.5px;
+      color: #94a3b8;
+    }
+
+    .sc-check-icon {
+      width: 17px;
+      height: 17px;
+      border-radius: 50%;
+      border: 1.5px solid #475569;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: #94a3b8;
+      font-size: 10px;
+      flex-shrink: 0;
+    }
+
+    /* অ্যানিমেশন কী-ফ্রেমস */
+    @keyframes fadeInUp {
+      from { opacity: 0; transform: translateY(20px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    @keyframes logoFloat {
+      0%, 100% { transform: translateY(0px); }
+      50% { transform: translateY(-5px); }
+    }
+
+    @keyframes dotBlink {
+      0%, 100% { opacity: 1; transform: scale(1); }
+      50% { opacity: 0.45; transform: scale(0.85); }
+    }
+
+    @keyframes textShimmer {
+      0% { background-position: 0% center; }
+      100% { background-position: 200% center; }
+    }
+
+    @keyframes btnShine {
+      0% { left: -100%; }
+      45%, 100% { left: 160%; }
+    }
+
+    @keyframes pulseGlow {
+      0% { opacity: 0.65; transform: translateX(-50%) scale(0.95); }
+      100% { opacity: 1; transform: translateX(-50%) scale(1.1); }
+    }
+
+    @keyframes starPulse {
+      0%, 100% { transform: scale(1) rotate(0deg); }
+      50% { transform: scale(1.12) rotate(8deg); }
+    }
+  </style>
+</head>
+<body>
+  <div class="sc-fullscreen-overlay">
+    <div class="sc-container">
+
+      <!-- KHELO GAME BD লোগো -->
+      <div class="sc-logo-wrap">
+        <div class="sc-logo-box">
+          <svg class="sc-shield-svg" viewBox="0 0 100 110" fill="none">
+            <defs>
+              <linearGradient id="shieldGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+                <stop offset="0%" stop-color="#3b82f6"/>
+                <stop offset="100%" stop-color="#1d4ed8"/>
+              </linearGradient>
+            </defs>
+            <path d="M50 5 L90 20 V52 C90 78 50 102 50 102 C50 102 10 78 10 52 V20 L50 5 Z" fill="#0b172e" stroke="url(#shieldGrad)" stroke-width="5"/>
+          </svg>
+          <div class="sc-logo-text">
+            <div class="sc-logo-top">KHELO</div>
+            <div class="sc-logo-slash"></div>
+            <div class="sc-logo-bottom">
+              <svg class="sc-pad-icon" viewBox="0 0 24 24"><path d="M21 6H3c-1.1 0-2 .9-2 2v8c0 1.1.9 2 2 2h18c1.1 0 2-.9 2-2V8c0-1.1-.9-2-2-2zm-10 7H8v3H6v-3H3v-2h3V8h2v3h3v2zm4.5 2c-.83 0-1.5-.67-1.5-1.5s.67-1.5 1.5-1.5 1.5.67 1.5 1.5-.67 1.5-1.5 1.5zm4-3c-.83 0-1.5-.67-1.5-1.5S18.67 9 19.5 9s1.5.67 1.5 1.5-.67 1.5-1.5 1.5z"/></svg>
+              <span>GAME BD</span>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- টপ ব্যাজ -->
+      <div class="sc-badge-wrap">
+        <div class="sc-badge">
+          <span class="sc-dot"></span>
+          SUPPORT CENTER
+        </div>
+      </div>
+
+      <!-- হেডার টেক্সট -->
+      <div class="sc-header">
+        <h1>How can we <span>help?</span></h1>
+        <p>Choose a support channel below and connect with the right team.</p>
+      </div>
+
+      <!-- কার্ড ১: General Support -->
+      <div class="sc-card">
+        <div class="sc-card-head">
+          <div class="sc-sparkle-box">
+            <svg viewBox="0 0 24 24"><path d="M12 2L14.5 9.5L22 12L14.5 14.5L12 22L9.5 14.5L2 12L9.5 9.5L12 2Z"/></svg>
+          </div>
+          <div class="sc-card-info">
+            <h2>General Support</h2>
+            <span>2 support channels</span>
+          </div>
+        </div>
+
+        <div class="sc-btn-list">
+          <!-- বাটন ১: Telegram Support -->
+          <a href="https://t.me/YOUR_TELEGRAM_SUPPORT_LINK" target="_blank" rel="noopener noreferrer" class="sc-tg-btn">
+            <div class="sc-btn-left">
+              <div class="sc-tg-icon-box">
+                <div class="sc-tg-circle">
+                  <svg viewBox="0 0 24 24"><path d="M20.665 3.717l-17.73 6.837c-1.21.486-1.203 1.161-.222 1.462l4.552 1.42 10.532-6.645c.498-.303.953-.14.579.192l-8.533 7.701h-.002l.002.001-.314 4.692c.46 0 .663-.211.921-.46l2.211-2.15 4.599 3.397c.848.467 1.457.227 1.668-.785l3.019-14.228c.309-1.239-.473-1.8-1.282-1.434z"/></svg>
+                </div>
+              </div>
+              <span>Telegram Support</span>
+            </div>
+            <span class="sc-arrow">&#8250;</span>
+          </a>
+
+          <!-- বাটন ২: Telegram Group -->
+          <a href="https://t.me/YOUR_TELEGRAM_GROUP_LINK" target="_blank" rel="noopener noreferrer" class="sc-tg-btn">
+            <div class="sc-btn-left">
+              <div class="sc-tg-icon-box">
+                <div class="sc-tg-circle">
+                  <svg viewBox="0 0 24 24"><path d="M20.665 3.717l-17.73 6.837c-1.21.486-1.203 1.161-.222 1.462l4.552 1.42 10.532-6.645c.498-.303.953-.14.579.192l-8.533 7.701h-.002l.002.001-.314 4.692c.46 0 .663-.211.921-.46l2.211-2.15 4.599 3.397c.848.467 1.457.227 1.668-.785l3.019-14.228c.309-1.239-.473-1.8-1.282-1.434z"/></svg>
+                </div>
+              </div>
+              <span>Telegram Group</span>
+            </div>
+            <span class="sc-arrow">&#8250;</span>
+          </a>
+        </div>
+      </div>
+
+      <!-- কার্ড ২: Hackers Related Support -->
+      <div class="sc-card">
+        <div class="sc-card-head">
+          <div class="sc-sparkle-box">
+            <svg viewBox="0 0 24 24"><path d="M12 2L14.5 9.5L22 12L14.5 14.5L12 22L9.5 14.5L2 12L9.5 9.5L12 2Z"/></svg>
+          </div>
+          <div class="sc-card-info">
+            <h2>Hackers Related Support</h2>
+            <span>2 support channels</span>
+          </div>
+        </div>
+
+        <div class="sc-btn-list">
+          <!-- বাটন ৩: Hacker Support -->
+          <a href="https://t.me/YOUR_HACKER_SUPPORT_LINK" target="_blank" rel="noopener noreferrer" class="sc-tg-btn">
+            <div class="sc-btn-left">
+              <div class="sc-tg-icon-box">
+                <div class="sc-tg-circle">
+                  <svg viewBox="0 0 24 24"><path d="M20.665 3.717l-17.73 6.837c-1.21.486-1.203 1.161-.222 1.462l4.552 1.42 10.532-6.645c.498-.303.953-.14.579.192l-8.533 7.701h-.002l.002.001-.314 4.692c.46 0 .663-.211.921-.46l2.211-2.15 4.599 3.397c.848.467 1.457.227 1.668-.785l3.019-14.228c.309-1.239-.473-1.8-1.282-1.434z"/></svg>
+                </div>
+              </div>
+              <span>Hacker Support</span>
+            </div>
+            <span class="sc-arrow">&#8250;</span>
+          </a>
+
+          <!-- বাটন ৪: Ban Proof Submission -->
+          <a href="https://t.me/YOUR_BAN_PROOF_LINK" target="_blank" rel="noopener noreferrer" class="sc-tg-btn">
+            <div class="sc-btn-left">
+              <div class="sc-tg-icon-box">
+                <div class="sc-tg-circle">
+                  <svg viewBox="0 0 24 24"><path d="M20.665 3.717l-17.73 6.837c-1.21.486-1.203 1.161-.222 1.462l4.552 1.42 10.532-6.645c.498-.303.953-.14.579.192l-8.533 7.701h-.002l.002.001-.314 4.692c.46 0 .663-.211.921-.46l2.211-2.15 4.599 3.397c.848.467 1.457.227 1.668-.785l3.019-14.228c.309-1.239-.473-1.8-1.282-1.434z"/></svg>
+                </div>
+              </div>
+              <span>Ban Proof Submission</span>
+            </div>
+            <span class="sc-arrow">&#8250;</span>
+          </a>
+        </div>
+      </div>
+
+      <!-- ফুটার টেক্সট -->
+      <div class="sc-footer">
+        <span class="sc-check-icon">&#10003;</span>
+        <span>Official Khelo Game BD support channels</span>
+      </div>
+
+    </div>
+  </div>
+</body>
+  </html>
